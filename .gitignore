@@ -1,0 +1,26 @@
+# Spreadsheet lock / temp files
+.~lock.*#
+~$*
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Personal filled-in copies (keep your own data private)
+*_filled.csv
+*_private.csv
+my_*.csv

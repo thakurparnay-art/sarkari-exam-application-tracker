@@ -1,0 +1,4 @@
+recruitment,official_website,registration_no,last_date_applied,fee_paid,admit_card_status,exam_date,answer_key_status,objection_last_date,result_status,next_stage,notes
+Example Recruitment A (made-up),https://example.gov.in,EX000001,2026-11-10,yes,downloaded,2026-12-28,not released,,pending,written exam,Example row only
+Example Recruitment B (made-up),https://example.gov.in,EX000002,2026-12-01,yes,awaited,,not released,,pending,,Check official site for admit card
+Example Recruitment C (made-up),https://example.gov.in,EX000003,2026-10-15,yes,downloaded,2026-11-30,released,2026-12-22,pending,,Review answer key objections
