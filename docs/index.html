@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sarkari Exam Application Pre-Submission Checklist &amp; Stage Tracker</title>
+<meta name="description" content="Free interactive checklist to review a government job application before submitting, and a stage tracker from application form to admit card, answer key and result.">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#1d2433;--muted:#5b6577;--line:#e3e7ef;--accent:#7c2d12;--accent2:#ea580c;--ok:#1f9d55}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:32px 20px}
+header .wrap,main,footer .wrap{max-width:980px;margin:0 auto}header h1{margin:0 0 6px;font-size:1.8rem}header p{margin:0;opacity:.93}
+main{padding:20px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+h2{margin:0 0 10px;font-size:1.25rem}h3{font-size:1.02rem;margin:14px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #cfd6e3;border-radius:8px;background:#fff;color:var(--ink);min-width:0}
+input[type=number]{width:90px}button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:7px 13px;background:var(--accent);color:#fff}
+button.sec{background:#eef1f7;color:var(--ink)}button.del{background:#fde8e8;color:#b42318;padding:3px 9px}
+ul.checks{list-style:none;padding:0;margin:8px 0}ul.checks li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}
+ul.checks li.done span.t{text-decoration:line-through;color:var(--muted)}ul.checks input{width:18px;height:18px;margin-top:4px}ul.checks .t{flex:1}
+.bar{height:12px;background:#e9edf5;border-radius:99px;overflow:hidden;margin:8px 0}.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.stat{background:#f3f6fb;border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:1.4rem}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{background:#f3f6fb}
+.tablewrap{overflow-x:auto}.muted{color:var(--muted);font-size:.92rem}a{color:var(--accent)}
+footer{padding:10px 20px 30px;color:var(--muted);font-size:.9rem}
+.stages{display:flex;gap:4px;flex-wrap:wrap}.stage{font-size:.8rem;padding:2px 8px;border-radius:99px;background:#e9edf5;color:var(--muted)}.stage.on{background:#d9f2e3;color:#166534}.stage.cur{outline:2px solid var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Sarkari Exam Application Pre-Submission Checklist &amp; Stage Tracker</h1><p>Check your application before you submit it, then follow each recruitment from Form to Admit Card, Answer Key and Result.</p></div></header>
+<main>
+<section id="pre"><h2>1. Pre-submission checklist</h2><p class="muted">Go through this list before you click the final Submit button on the application portal.</p><div class="bar"><div id="preBar"></div></div><p id="prePct" class="muted"></p><ul class="checks" id="preList"></ul><div class="row"><input type="text" id="preNew" placeholder="Add your own check" style="flex:1"><button id="preAdd">Add</button><button class="sec" id="preReset">Reset</button></div></section><section id="stages"><h2>2. Stage tracker: Form → Admit Card → Answer Key → Result</h2><p class="muted">Add one row per recruitment. Mark each stage as it happens, and note the next important date.</p><div class="row"><input type="text" id="sName" placeholder="Recruitment, e.g. SSC CGL 2026" style="flex:1"><input type="text" id="sReg" placeholder="Registration no. (optional)"><button id="sAdd">Add recruitment</button></div><div class="tablewrap"><table><thead><tr><th>Recruitment</th><th>Stages</th><th>Next important date</th><th>Notes</th><th></th></tr></thead><tbody id="sBody"></tbody></table></div><div class="stats" id="sStats"></div><div class="row" style="margin-top:10px"><button class="sec" id="sReset">Reset stage tracker</button></div></section>
+<section id="resources"><h2>Resources</h2>
+<ul><li><a href="https://latestjobupdate.com/">LatestJobUpdate.com</a> – latest government job notifications, results and answer keys explained in simple Hinglish</li><li><a href="https://latestjobupdate.com/category/syllabus/">Syllabus and exam pattern section</a> on LatestJobUpdate.com</li><li><a href="https://latestjobupdate.com/category/admit-card/">Admit card updates</a> on LatestJobUpdate.com</li></ul>
+<p class="muted">This tool is independent and is not connected to any government recruitment body. LatestJobUpdate.com is an independent information website. Always apply on the official website of the recruiting body and confirm every detail in the official notification.</p>
+<p class="muted">Source code and printable templates: <a href="https://github.com/thakurparnay-art/sarkari-exam-application-tracker">thakurparnay-art/sarkari-exam-application-tracker</a> (MIT License).</p>
+</section>
+</main>
+<footer><div class="wrap">Your entries are saved only in this browser (local storage). Nothing is uploaded. Use the Reset button in each section to clear them.</div></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const PRE_DEFAULT=["Read the full official notification: eligibility, age limit, qualification and important dates","Check that the application window is open and note the last date and time","Keep a scanned photograph and signature that match the size and format rules in the notification","Keep date of birth proof, educational certificates and mark sheets ready","Keep a valid category / caste / EWS / PwD certificate ready, if applicable","Keep a valid photo identity proof ready","Enter name, father's name and date of birth exactly as in the certificates","Check category, post preferences and exam centre choices","Preview the filled form carefully before final submission","Pay the fee (if applicable) and save the payment confirmation","Download and save the submitted application form and fee receipt","Note the registration number and save login details safely"];
+let pre=load("sarkari_pre",PRE_DEFAULT.map(t=>({t,d:false})));
+function drawPre(){$("#preList").innerHTML=pre.map((x,i)=>'<li class="'+(x.d?'done':'')+'"><input type="checkbox" data-i="'+i+'" '+(x.d?'checked':'')+'><span class="t">'+esc(x.t)+'</span><button class="del" data-del="'+i+'" aria-label="Remove">×</button></li>').join("");
+const done=pre.filter(x=>x.d).length,pct=pre.length?Math.round(done*100/pre.length):0;$("#preBar").style.width=pct+"%";$("#prePct").textContent=done+" of "+pre.length+" checks done ("+pct+"%)";save("sarkari_pre",pre)}
+$("#preList").addEventListener("change",e=>{const i=e.target.dataset.i;if(i!==undefined){pre[i].d=e.target.checked;drawPre()}});
+$("#preList").addEventListener("click",e=>{const i=e.target.dataset.del;if(i!==undefined){pre.splice(i,1);drawPre()}});
+$("#preAdd").onclick=()=>{const v=$("#preNew").value.trim();if(v){pre.push({t:v,d:false});$("#preNew").value="";drawPre()}};
+$("#preNew").addEventListener("keydown",e=>{if(e.key==="Enter")$("#preAdd").click()});
+$("#preReset").onclick=()=>{if(confirm("Reset the pre-submission checklist?")){pre=PRE_DEFAULT.map(t=>({t,d:false}));drawPre()}};
+drawPre();
+const STAGES=["Form submitted","Admit card","Answer key","Result"];
+let apps=load("sarkari_apps",[]);
+function drawApps(){$("#sBody").innerHTML=apps.length?apps.map((a,i)=>{const next=a.st.findIndex(x=>!x);return '<tr><td><b>'+esc(a.name)+'</b>'+(a.reg?'<br><span class="muted">'+esc(a.reg)+'</span>':'')+'</td><td><div class="stages">'+STAGES.map((s,j)=>'<label class="stage '+(a.st[j]?'on ':'')+(j===next?'cur':'')+'"><input type="checkbox" data-i="'+i+'" data-j="'+j+'" '+(a.st[j]?'checked':'')+'> '+s+'</label>').join("")+'</div></td><td><input type="date" value="'+esc(a.date||'')+'" data-f="date" data-i="'+i+'"></td><td><input type="text" value="'+esc(a.notes||'')+'" placeholder="e.g. objection window" data-f="notes" data-i="'+i+'"></td><td><button class="del" data-del="'+i+'">×</button></td></tr>'}).join(""):'<tr><td colspan="5" class="muted">No recruitments added yet.</td></tr>';
+const counts=STAGES.map((s,j)=>apps.filter(a=>a.st[j]).length);
+$("#sStats").innerHTML='<div class="stat"><b>'+apps.length+'</b>recruitments tracked</div>'+STAGES.map((s,j)=>'<div class="stat"><b>'+counts[j]+'</b>'+s+'</div>').join("");
+save("sarkari_apps",apps)}
+$("#sAdd").onclick=()=>{const n=$("#sName").value.trim();if(!n)return;apps.push({name:n,reg:$("#sReg").value.trim(),st:[false,false,false,false],date:"",notes:""});$("#sName").value="";$("#sReg").value="";drawApps()};
+$("#sBody").addEventListener("change",e=>{const t=e.target;if(t.dataset.j!==undefined){apps[t.dataset.i].st[t.dataset.j]=t.checked;drawApps()}else if(t.dataset.f){apps[t.dataset.i][t.dataset.f]=t.value;drawApps()}});
+$("#sBody").addEventListener("click",e=>{const i=e.target.dataset.del;if(i!==undefined){apps.splice(i,1);drawApps()}});
+$("#sReset").onclick=()=>{if(confirm("Reset the stage tracker?")){apps=[];drawApps()}};
+drawApps();
+
+</script>
+</body>
+</html>
